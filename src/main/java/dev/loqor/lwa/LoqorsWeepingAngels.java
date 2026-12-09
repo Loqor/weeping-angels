@@ -4,7 +4,9 @@ import dev.loqor.lwa.config.LWAServerConfig;
 import dev.loqor.lwa.core.LWAEntities;
 import dev.loqor.lwa.core.LWAItems;
 import dev.loqor.lwa.core.angels.AngelRegistry;
+import dev.loqor.lwa.core.compat.ait.AngelTardisBehaviour;
 import dev.loqor.lwa.core.entities.WeepingAngelEntity;
+import dev.loqor.lwa.core.util.DependencyChecker;
 import dev.loqor.lwa.core.world.LWASounds;
 import dev.loqor.lwa.core.world.gen.LWASpawns;
 import dev.amble.lib.container.RegistryContainer;
@@ -42,6 +44,10 @@ public class LoqorsWeepingAngels implements ModInitializer {
 		LWASpawns.addSpawns();
 
 		registerEntityAttributes();
+
+		if (DependencyChecker.isAITPresent()) {
+			AngelTardisBehaviour.init();
+		}
 
 	}
 

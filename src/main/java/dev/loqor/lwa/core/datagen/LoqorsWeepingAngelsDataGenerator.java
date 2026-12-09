@@ -61,6 +61,20 @@ public class LoqorsWeepingAngelsDataGenerator implements DataGeneratorEntrypoint
 		provider.addTranslation("yacl3.config.loqors-weeping-angels:client.eyeScale", "Eye Scale");
 		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelSpawnRate", "Angel Spawn Rate");
 		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelGazeAngleDegrees", "Angel Gaze Angle (Degrees)");
+		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelsTargetTardises", "Angels Target TARDISes");
+		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelTardisSearchRange", "TARDIS Search Range");
+		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelTardisDrainPerSecond", "TARDIS Drain Per Second");
+		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelTardisPlayerAggroRange", "TARDIS Player Aggro Range");
+		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.category.ait", "AIT (TARDIS) Options");
+		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelTardisSearchIntervalTicks", "TARDIS Search Interval (Ticks)");
+		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelTardisInsideDrainMultiplier", "Inside Drain Multiplier");
+		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelTardisMaxSurrounding", "Max Angels Surrounding");
+		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelTardisMaxInside", "Max Angels Inside");
+		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelTardisConsoleReach", "Console Reach");
+		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelTardisWalkSpeed", "TARDIS Walk Speed");
+		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelTardisGiveUpTicks", "Give Up After (Ticks)");
+		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelTardisRetryCooldownTicks", "Retry Cooldown (Ticks)");
+		provider.addTranslation("yacl3.config.loqors-weeping-angels:server.angelTardisAlarmIntervalTicks", "Alarm Interval (Ticks)");
 		return provider;
 	}
 

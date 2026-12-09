@@ -6,6 +6,8 @@ import dev.loqor.lwa.core.LWAItems;
 import dev.loqor.lwa.core.LWADamageTypes;
 import dev.loqor.lwa.core.angels.Angel;
 import dev.loqor.lwa.core.angels.AngelRegistry;
+import dev.loqor.lwa.core.compat.ait.AngelTardisBehaviour;
+import dev.loqor.lwa.core.util.DependencyChecker;
 import dev.loqor.lwa.core.world.LWASounds;
 import com.mojang.serialization.Dynamic;
 import dev.amble.lib.util.ServerLifecycleHooks;
@@ -46,6 +48,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkSectionPos;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.profiler.Profiler;
 import net.minecraft.world.*;
@@ -273,13 +276,39 @@ public class WeepingAngelEntity extends HostileEntity {
         return false;
     }
 
+    @Nullable public UUID tardisTarget;
+    @Nullable public BlockPos tardisExterior;
+    public int tardisSlot = -1;
+    @Nullable public Vec3d tardisFacing;
+    public long tardisRetryAt;
+
     @Override
     protected void mobTick() {
         Profiler profiler = this.getWorld().getProfiler();
         profiler.push("angelBrain");
+        boolean tardisControlled = DependencyChecker.isAITPresent() && AngelTardisBehaviour.tick(this);
         this.getBrain().tick((ServerWorld) this.getWorld(), this);
         profiler.pop();
         WeepingAngelBrain.updateActivities(this);
+
+        if (tardisControlled) {
+            this.faceTardis();
+        }
+    }
+
+    private void faceTardis() {
+        if (this.tardisFacing == null) return;
+
+        double dx = this.tardisFacing.x - this.getX();
+        double dz = this.tardisFacing.z - this.getZ();
+        float yaw = (float) (MathHelper.atan2(dz, dx) * MathHelper.DEGREES_PER_RADIAN) - 90.0F;
+
+        this.stopMovement();
+        this.setAngelPose(AngelPose.ATTACKING);
+        this.setYaw(yaw);
+        this.setBodyYaw(yaw);
+        this.setHeadYaw(yaw);
+        this.setPitch(0.0F);
     }
 
     @Override
