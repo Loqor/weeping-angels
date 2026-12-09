@@ -1,5 +1,5 @@
 plugins {
-	id 'fabric-loom' version '1.11-SNAPSHOT'
+	id 'fabric-loom' version '1.18-SNAPSHOT'
 	id 'maven-publish'
 }
 
@@ -11,16 +11,6 @@ base {
 }
 
 repositories {
-
-	// AmbleKit
-	maven {
-		url "https://amblelabs.dev/maven"
-
-		content {
-			includeGroup "dev.amble"
-		}
-	}
-
 	maven {
 		url "https://jitpack.io"
 
@@ -39,7 +29,14 @@ repositories {
 	}
 
 	// YACL
-	maven { url 'https://maven.isxander.dev/releases' }
+	maven {
+		url 'https://maven.isxander.dev/releases'
+
+		content {
+			includeGroup "dev.isxander"
+			includeGroup "org.quiltmc.parsers"
+		}
+	}
 
 	// ModMenu
 	maven { url "https://maven.terraformersmc.com/releases/" }
@@ -91,14 +88,27 @@ dependencies {
 	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
+	modImplementation "dev.drtheo:multidim:${project.multidim_version}"
+
 	modImplementation "dev.isxander:yet-another-config-lib:${project.yacl_version}"
 	modImplementation("com.terraformersmc:modmenu:${project.modmenu_version}")
 
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-	modApi("dev.amble:lib:${project.amblekit_version}") {
+	modImplementation "dev.drtheo:scheduler:${project.scheduler_version}"
+
+	modApi("dev.amblelabs:modkit:${project.amblekit_version}") {
 		exclude(group: "net.fabricmc.fabric-api")
 	}
+
+	implementation "com.google.code.gson:gson:2.8.9"
+
+	modCompileOnly("dev.amblelabs:ait:${project.ait_version}") {
+		exclude(group: "net.fabricmc.fabric-api")
+	}
+
+	// The JitPack repo only reads artifacts (no POM), so modkit's transitive deps must be declared by hand
+	implementation "net.objecthunter:exp4j:0.4.8"
 }
 
 processResources {
@@ -107,13 +117,15 @@ processResources {
 	inputs.property "minecraft_version", project.minecraft_version
 	inputs.property "loader_version", project.loader_version
 	inputs.property "yacl_version", project.yacl_version
+	inputs.property "ait_version", project.ait_version
 	filteringCharset "UTF-8"
 
 	filesMatching("fabric.mod.json") {
 		expand "version": project.version,
 				"minecraft_version": project.minecraft_version,
 				"loader_version": project.loader_version,
-				"yacl_version": project.yacl_version
+				"yacl_version": project.yacl_version,
+				"ait_version": project.ait_version
 	}
 }
 

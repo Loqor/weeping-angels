@@ -16,22 +16,22 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.loqor.LoqorsWeepingAngels"
+			"dev.loqor.lwa.LoqorsWeepingAngels"
 		],
 		"client": [
-			"com.loqor.client.LoqorsWeepingAngelsClient"
+			"dev.loqor.lwa.client.LoqorsWeepingAngelsClient"
 		],
 		"modmenu": [
-			"com.loqor.client.config.LWAModMenu"
+			"dev.loqor.lwa.client.config.LWAModMenu"
 		],
 		"fabric-datagen": [
-			"com.loqor.core.datagen.LoqorsWeepingAngelsDataGenerator"
+			"dev.loqor.lwa.core.datagen.LoqorsWeepingAngelsDataGenerator"
 		],
 		"amblekit-main": [
-			"com.loqor.init.AmbleInitializer"
+			"dev.loqor.lwa.init.AmbleInitializer"
 		],
 		"amblekit-client": [
-			"com.loqor.init.client.AmbleClientInitializer"
+			"dev.loqor.lwa.init.client.AmbleClientInitializer"
 		]
 	},
 	"mixins": [
@@ -42,6 +42,7 @@
 		"minecraft": "${minecraft_version}",
 		"java": ">=17",
 		"fabric-api": "*",
+		"ait": ">=${ait_version}",
 		"yet_another_config_lib_v3": ">=${yacl_version}",
 		"amblekit": ">=1.1.14-1.20.1-beta"
 	},
