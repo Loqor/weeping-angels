@@ -48,10 +48,12 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkSectionPos;
+import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.profiler.Profiler;
 import net.minecraft.world.*;
+import net.minecraft.world.chunk.Chunk;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -192,7 +194,9 @@ public class WeepingAngelEntity extends HostileEntity {
                 server.execute(() -> {
                     int randomX = player.getBlockX() + this.getWorld().getRandom().nextBetween(-1500, 1500);
                     int randomZ = player.getBlockZ() + this.getWorld().getRandom().nextBetween(-1500, 1500);
-                    player.teleport(randomX, player.getWorld().getChunk(ChunkSectionPos.getSectionCoord(randomX), ChunkSectionPos.getSectionCoord(randomZ)).sampleHeightmap(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, randomX & 15, randomZ & 15) + 1, randomZ);
+                    Integer y = findTeleportY(player.getWorld(), randomX, randomZ);
+                    if (y == null) return;
+                    player.teleport(randomX, y, randomZ);
                     Scheduler.get().runTaskLater(() -> player.playSound(SoundEvents.ITEM_CHORUS_FRUIT_TELEPORT, 1.0F, 2.0F), TaskStage.END_SERVER_TICK, TimeUnit.SECONDS, 2);
                 });
             } else {
@@ -201,6 +205,38 @@ public class WeepingAngelEntity extends HostileEntity {
             }
         }
         super.onAttacking(target);
+    }
+
+    /**
+     * Finds the Y to drop a teleported player at. In dimensions with a ceiling (the Nether) the heightmap
+     * is the top of the bedrock roof, so look for a free spot below the ceiling instead.
+     */
+    @Nullable
+    private static Integer findTeleportY(World world, int x, int z) {
+        Chunk chunk = world.getChunk(ChunkSectionPos.getSectionCoord(x), ChunkSectionPos.getSectionCoord(z));
+
+        if (!world.getDimension().hasCeiling())
+            return chunk.sampleHeightmap(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x & 15, z & 15) + 1;
+
+        BlockPos.Mutable pos = new BlockPos.Mutable(x, 0, z);
+        int top = world.getBottomY() + world.getDimension().logicalHeight() - 2;
+
+        for (int y = top; y > world.getBottomY(); y--) {
+            BlockState floor = chunk.getBlockState(pos.setY(y - 1));
+
+            if (floor.getHardness(world, pos) < 0 || !floor.isSideSolidFullSquare(world, pos, Direction.UP))
+                continue;
+
+            if (isFreeSpace(world, chunk, pos.setY(y)) && isFreeSpace(world, chunk, pos.setY(y + 1)))
+                return y;
+        }
+
+        return null;
+    }
+
+    private static boolean isFreeSpace(World world, Chunk chunk, BlockPos pos) {
+        BlockState state = chunk.getBlockState(pos);
+        return state.getCollisionShape(world, pos).isEmpty() && state.getFluidState().isEmpty();
     }
 
     @Override
